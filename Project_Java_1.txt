@@ -1,0 +1,122 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+
+class BookRecord {
+    private int bookId;
+    private String title;
+    private String author;
+
+    public BookRecord(int bookId, String title, String author) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
+    }
+
+    public int getBookId() {
+        return bookId;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public String toString() {
+        return bookId + "   " + title + "   " + author;
+    }
+}
+
+public class BookApp extends JFrame implements ActionListener {
+
+    JTextField idField, titleField, authorField;
+    JTextArea displayArea;
+    JButton addBtn, viewBtn, removeBtn;
+    ArrayList<BookRecord> list = new ArrayList<>();
+
+    public BookApp() {
+        setTitle("Book Manager");
+        setSize(420, 420);
+        setLayout(new FlowLayout());
+
+        add(new JLabel("Book ID:"));
+        idField = new JTextField(10);
+        add(idField);
+
+        add(new JLabel("Title:"));
+        titleField = new JTextField(10);
+        add(titleField);
+
+        add(new JLabel("Author:"));
+        authorField = new JTextField(10);
+        add(authorField);
+
+        addBtn = new JButton("Add");
+        viewBtn = new JButton("View All");
+        removeBtn = new JButton("Remove");
+
+        add(addBtn);
+        add(viewBtn);
+        add(removeBtn);
+
+        addBtn.addActionListener(this);
+        viewBtn.addActionListener(this);
+        removeBtn.addActionListener(this);
+
+        displayArea = new JTextArea(12, 32);
+        add(new JScrollPane(displayArea));
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            if (e.getSource() == addBtn) {
+                int id = Integer.parseInt(idField.getText());
+                String t = titleField.getText();
+                String a = authorField.getText();
+                list.add(new BookRecord(id, t, a));
+                displayArea.setText("Book Added");
+            }
+
+            else if (e.getSource() == viewBtn) {
+                Collections.sort(list, new Comparator<BookRecord>() {
+                    public int compare(BookRecord b1, BookRecord b2) {
+                        return b1.getAuthor().compareTo(b2.getAuthor());
+                    }
+                });
+
+                displayArea.setText("");
+                for (BookRecord b : list) {
+                    displayArea.append(b.toString() + "\n");
+                }
+            }
+
+            else if (e.getSource() == removeBtn) {
+                int id = Integer.parseInt(idField.getText());
+                boolean found = false;
+
+                for (int i = 0; i < list.size(); i++) {
+                    if (list.get(i).getBookId() == id) {
+                        list.remove(i);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found)
+                    displayArea.setText("Book Removed");
+                else
+                    displayArea.setText("Book Not Found");
+            }
+        }
+        catch (NumberFormatException ex) {
+            displayArea.setText("Invalid Book ID");
+        }
+    }
+
+    public static void main(String[] args) {
+        new BookApp();
+    }
+}

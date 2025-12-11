@@ -1,0 +1,118 @@
+import java.lang.Math;
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        System.out.println("welcome to the calculator FX-991MS");
+         System.out.println("Enter 1 to perform Addtion:");
+         System.out.println("Enter 2 to perform Subtraction:");
+         System.out.println("Enter 3 to perform Multiplicationn:");
+         System.out.println("Enter 4 to perform Division:");
+         Scanner ob1=new Scanner(System.in);
+         int var;
+         System.out.println("Enter The number:");
+         var=ob1.nextInt();
+      switch (var){
+        case 1:
+          System.out.println("Enter the 2 numbers for addition:");
+          
+          Scanner ob2=new Scanner(System.in);
+          long x;
+          x=ob2.nextLong();
+          
+           Scanner ob3=new Scanner(System.in);
+          long y;
+          y=ob3.nextLong();
+          
+          long z=x+y;
+          
+          System.out.println("The addition of two numbers : "+z);
+          break;
+      
+        case 2:
+          System.out.println("Enter the 2 numbers for subtraction  :");
+          
+          Scanner ob4=new Scanner(System.in);
+          long x1;
+          x1=ob4.nextLong();
+          
+           Scanner ob5=new Scanner(System.in);
+          long y1;
+          y1=ob5.nextLong();
+          
+          long z1=x1-y1;
+          
+          System.out.println("The subtraction of two numbers : "+z1);
+          break;
+      
+        case 3:
+          System.out.println("Enter the 2 numbers for multiplication :");
+          
+          Scanner ob6=new Scanner(System.in);
+          long x2;
+          x2=ob6.nextLong();
+          
+           Scanner ob7=new Scanner(System.in);
+          long y2;
+          y2=ob7.nextLong();
+          
+          long z2=x2*y2;
+          
+          System.out.println("The addition of two numbers : "+z2);
+          break;
+      
+        case 4:
+          System.out.println("Enter the 2 numbers for division:");
+          
+          Scanner ob8=new Scanner(System.in);
+          long x3;
+          x3=ob8.nextLong();
+          
+           Scanner ob9=new Scanner(System.in);
+          long y3;
+          y3=ob9.nextLong();
+          
+          long z3=x3/y3;
+          
+          System.out.println("The division of two numbers : "+z3);
+          break;
+      }
+       System.out.println("Enter 1 to perform Sin function :");
+         System.out.println("Enter 2 to perform Cos function:");
+         System.out.println("Enter 3 to perform Tan function :");
+         Scanner ang=new Scanner(System.in);
+         int variable;
+         System.out.println("Enter The value:");
+         variable=ang.nextInt();
+         switch(variable){
+             case 1:
+                  Scanner angle=new Scanner(System.in);
+         double variable1;
+         System.out.println("Enter The value:");
+         variable1=angle.nextDouble();
+          double variable2=Math.toRadians(variable1);
+          System.out.println(Math.sin(variable2));
+          break;
+          case 2:
+                  Scanner angle1=new Scanner(System.in);
+         double variable3;
+         System.out.println("Enter The value:");
+         variable3=angle1.nextDouble();
+          double variable4=Math.toRadians(variable3);
+          System.out.println(Math.cos(variable4));
+          break;
+            case 3:
+                  Scanner angle2=new Scanner(System.in);
+         double variable5;
+         System.out.println("Enter The value:");
+         variable5=angle2.nextDouble();
+          double variable6=Math.toRadians(variable5);
+          System.out.println(Math.tan(variable6));
+          break;
+          
+          
+                 
+         }
+     
+        
+    }
+}
